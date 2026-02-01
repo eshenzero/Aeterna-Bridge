@@ -1,0 +1,28 @@
+name: Aeterna Bridge Sync
+
+on:
+  schedule:
+    - cron: '*/30 * * * *' # Runs every 30 mins
+  workflow_dispatch:      # Allows you to run it manually via a button
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/checkout@v3
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run Bridge
+        env:
+          TODOIST_TOKEN: ${{ secrets.TODOIST_TOKEN }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          DATABASE_ID: ${{ secrets.DATABASE_ID }}
+        run: python aeterna_test.py
